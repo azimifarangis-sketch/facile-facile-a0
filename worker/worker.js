@@ -76,10 +76,10 @@ export default {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          model: env.OPENAI_MODEL || "gpt-6.3-astra",
+          model: env.OPENAI_MODEL || "gpt-6-luna",
           instructions: SYSTEM_INSTRUCTIONS,
           input: messages,
-          max_output_tokens: 900,
+          max_output_tokens: 650,
           store: false
         })
       });
