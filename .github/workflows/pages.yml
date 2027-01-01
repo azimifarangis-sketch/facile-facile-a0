@@ -35,6 +35,7 @@ jobs:
           Path("/tmp/facile-a0-inline.js").write_text(source[start:end], encoding="utf-8")
           PY
           node --check /tmp/facile-a0-inline.js
+          node --check worker/worker.js
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
