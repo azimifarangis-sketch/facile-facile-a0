@@ -49,7 +49,7 @@ function switchTab(id){document.querySelectorAll(".panel").forEach(p=>p.classLis
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 function addMsg(t,who){let d=document.createElement("div");d.className="bubble "+who;d.textContent=t;$("chat").appendChild(d);$("chat").scrollTop=$("chat").scrollHeight;if(who==="teacher")lastAnswer=t}
 function tutorAnswer(q){let s=q.toLowerCase();
-if(/essere|sono|sei|siamo|siete|era|eravamo|erano|بودن/.test(s))return "فعل ESSERE یعنی «بودن».
+if(/essere|sono|sei|siamo|siete|era|eravamo|erano|بودن/.test(s)) return `فعل ESSERE یعنی «بودن».
 زمان حال:
 Io sono = من هستم
 Tu sei = تو هستی
@@ -57,51 +57,51 @@ Lui/Lei è = او هست
 Noi siamo = ما هستیم
 Voi siete = شما هستید
 Loro sono = آن‌ها هستند
-مثال: Sono stanca. = من خسته هستم.";
-if(/avere|ho\b|hai|abbiamo|avete|hanno|داشتن|سن/.test(s))return "فعل AVERE یعنی «داشتن».
+مثال: Sono stanca. = من خسته هستم.`;
+if(/avere|ho\\b|hai|abbiamo|avete|hanno|داشتن|سن/.test(s)) return `فعل AVERE یعنی «داشتن».
 Io ho = من دارم
 Tu hai = تو داری
 Lui/Lei ha = او دارد
 Noi abbiamo = ما داریم
 Voi avete = شما دارید
 Loro hanno = آن‌ها دارند
-برای سن هم از avere استفاده می‌کنیم: Ho vent’anni. = بیست سال دارم.";
-if(/stanca|stanco|خسته|io ho/.test(s))return "برای گفتن «من خسته هستم» می‌گوییم Sono stanca (گوینده مؤنث) یا Sono stanco (گوینده مذکر). چون برای توصیف حالت با صفت از essere استفاده می‌کنیم، نه avere.";
-if(/gentile|intelligente|مهربان|باهوش/.test(s))return "gentile و intelligente برای مذکر و مؤنث معمولاً یک شکل دارند:
+برای سن هم از avere استفاده می‌کنیم: Ho vent’anni. = بیست سال دارم.`;
+if(/stanca|stanco|خسته|io ho/.test(s)) return `برای گفتن «من خسته هستم» می‌گوییم Sono stanca (گوینده مؤنث) یا Sono stanco (گوینده مذکر). چون برای توصیف حالت با صفت از essere استفاده می‌کنیم، نه avere.`;
+if(/gentile|intelligente|مهربان|باهوش/.test(s)) return `gentile و intelligente برای مذکر و مؤنث معمولاً یک شکل دارند:
 Mio padre è gentile. = پدرم مهربان است.
 Mia madre è gentile. = مادرم مهربان است.
 Mia figlia è intelligente. = دخترم باهوش است.
-در جمع معمولاً به gentili و intelligenti تبدیل می‌شوند.";
-if(/mangiare|mangio|mangiato|خوردن|سیب/.test(s))return "MANGIARE یعنی خوردن.
+در جمع معمولاً به gentili و intelligenti تبدیل می‌شوند.`;
+if(/mangiare|mangio|mangiato|خوردن|سیب/.test(s)) return `MANGIARE یعنی خوردن.
 Io mangio = من می‌خورم
 Tu mangi = تو می‌خوری
 Lui/Lei mangia = او می‌خورد
 Noi mangiamo = ما می‌خوریم
 Voi mangiate = شما می‌خورید
 Loro mangiano = آن‌ها می‌خورند
-گذشته: Ieri ho mangiato una mela. = دیروز یک سیب خوردم.";
-if(/ciao|سلام|buongiorno|خداحافظ/.test(s))return "Ciao = سلام دوستانه یا خداحافظی دوستانه
+گذشته: Ieri ho mangiato una mela. = دیروز یک سیب خوردم.`;
+if(/ciao|سلام|buongiorno|خداحافظ/.test(s)) return `Ciao = سلام دوستانه یا خداحافظی دوستانه
 Buongiorno = صبح بخیر / روز بخیر
 Buonasera = عصر بخیر
 Arrivederci = خداحافظ
-برای معرفی بگو: Mi chiamo … = اسم من … است.";
-if(/di dove|اهل کجا|iranian|ایرانی|ملیت/.test(s))return "Di dove sei? = اهل کجا هستی؟
+برای معرفی بگو: Mi chiamo … = اسم من … است.`;
+if(/di dove|اهل کجا|iranian|ایرانی|ملیت/.test(s)) return `Di dove sei? = اهل کجا هستی؟
 Sono iraniana. = من ایرانی هستم (گوینده مؤنث).
 Sono iraniano. = من ایرانی هستم (گوینده مذکر).
-Come ti chiami? = اسمت چیست؟";
-if(/quanti|anni|سن|چند سال/.test(s))return "Quanti anni hai? = چند سال داری؟
+Come ti chiami? = اسمت چیست؟`;
+if(/quanti|anni|سن|چند سال/.test(s)) return `Quanti anni hai? = چند سال داری؟
 Ho vent’anni. = بیست سال دارم.
-در ایتالیایی برای گفتن سن از avere استفاده می‌کنیم.";
-if(/famiglia|خانواده|figli|figlia|padre|madre/.test(s))return "madre = مادر، padre = پدر، figlio = پسر، figlia = دختر، fratello = برادر، sorella = خواهر، famiglia = خانواده.
-مثال: Ho due figli. = من دو فرزند دارم.";
-if(/گذشته|ero|era|eravamo|erano/.test(s))return "گذشتهٔ فعل ESSERE در زمان imperfetto:
+در ایتالیایی برای گفتن سن از avere استفاده می‌کنیم.`;
+if(/famiglia|خانواده|figli|figlia|padre|madre/.test(s)) return `madre = مادر، padre = پدر، figlio = پسر، figlia = دختر، fratello = برادر، sorella = خواهر، famiglia = خانواده.
+مثال: Ho due figli. = من دو فرزند دارم.`;
+if(/گذشته|ero|era|eravamo|erano/.test(s)) return `گذشتهٔ فعل ESSERE در زمان imperfetto:
 Io ero = من بودم
 Tu eri = تو بودی
 Lui/Lei era = او بود
 Noi eravamo = ما بودیم
 Voi eravate = شما بودید
-Loro erano = آن‌ها بودند.";
-if(/سلام|کمک|درس|کتاب/.test(s))return "با کمال میل کمک می‌کنم. نام موضوع یا جملهٔ ایتالیایی را بنویس؛ مثلاً «فرق essere و avere چیست؟» یا «چرا می‌گوییم Sono stanca؟»";
+Loro erano = آن‌ها بودند.`;
+if(/سلام|کمک|درس|کتاب/.test(s)) return "با کمال میل کمک می‌کنم. نام موضوع یا جملهٔ ایتالیایی را بنویس؛ مثلاً «فرق essere و avere چیست؟» یا «چرا می‌گوییم Sono stanca؟»";
 return "سؤالت را خواندم. من معلم تمرینی رایگان سطح A0 هستم و درباره موضوع‌های اصلی کتاب جواب می‌دهم. لطفاً جمله یا موضوع را کمی دقیق‌تر بنویس؛ مثلاً فعل essere، avere، سن، خانواده، سلام و احوال‌پرسی یا mangiare.";
 }
 function sendQuestion(q){q=q.trim();if(!q)return;addMsg(q,"student");$("question").value="";let a=tutorAnswer(q);setTimeout(()=>{addMsg(a,"teacher");if($("autoSpeak")?.checked)speak(a,"fa-IR")},150)}
