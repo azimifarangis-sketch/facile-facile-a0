@@ -1,0 +1,11 @@
+{
+  "name": "کلاس ایتالیایی من - Facile Facile A0",
+  "short_name": "ایتالیایی من",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf6f8",
+  "theme_color": "#922653",
+  "description": "معلم تمرینی رایگان ایتالیایی برای سطح A0"
+}
