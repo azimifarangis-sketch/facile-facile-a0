@@ -25,6 +25,16 @@ jobs:
         uses: actions/checkout@v4
       - name: Read GitHub Pages configuration
         uses: actions/configure-pages@v5
+      - name: Check page JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          source = Path("index.html").read_text(encoding="utf-8")
+          start = source.index("<script>") + len("<script>")
+          end = source.index("</script>", start)
+          Path("/tmp/facile-a0-inline.js").write_text(source[start:end], encoding="utf-8")
+          PY
+          node --check /tmp/facile-a0-inline.js
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
