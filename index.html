@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#922653">
+<meta name="description" content="کلاس رایگان ایتالیایی سطح A0 به زبان فارسی بر پایه کتاب Facile Facile">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>کلاس ایتالیایی من | Facile Facile A0</title>
+<style>
+:root{--p:#922653;--pink:#f9eaf0;--bg:#faf6f8;--ink:#28232a;--muted:#756c73;--line:#eadce3;--green:#eaf7ed;--blue:#edf5fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Tahoma,"Segoe UI",sans-serif}header{background:linear-gradient(120deg,#6e183d,#b43c70);color:white;padding:25px 16px}.wrap{max-width:1050px;margin:auto;padding:16px}.brand{display:flex;align-items:center;gap:14px}.logo{background:white;color:var(--p);font-weight:bold;font-size:23px;border-radius:16px;padding:8px 13px}.brand h1{font-size:clamp(21px,4vw,30px);margin:0}.brand p{margin:2px 0;color:#ffe8f0;font-size:13px}.topmsg{margin-top:12px;background:#ffffff20;border:1px solid #ffffff44;padding:8px 12px;border-radius:12px;font-size:13px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button,.btn{border:0;border-radius:12px;padding:10px 15px;background:var(--p);color:white;font-weight:bold;cursor:pointer}.tabs button{background:white;color:var(--p);border:1px solid var(--line)}.tabs button.active{background:var(--p);color:white}.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{grid-column:span 12;background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 25px #5a24350c}.half{grid-column:span 6}.third{grid-column:span 4}.muted{color:var(--muted);font-size:13px}.tag{color:var(--p);font-weight:bold;font-size:13px}.lesson{background:var(--blue);border-radius:14px;padding:15px;margin-top:12px}.example{background:white;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:8px 0}.it{direction:ltr;unicode-bidi:isolate;color:#85224f;font-weight:bold;display:inline-block}.unit{display:block;width:100%;text-align:right;background:white;color:var(--ink);border:1px solid var(--line);padding:11px 13px;border-radius:12px;margin:7px 0;cursor:pointer}.unit.active{border-color:var(--p);background:var(--pink)}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:10px}.secondary{background:var(--pink);color:var(--p)}.field{width:100%;border:1px solid var(--line);padding:11px;border-radius:11px;font:inherit;background:white}.chat{height:320px;overflow:auto;background:#fcfafb;border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:9px}.bubble{max-width:90%;padding:10px 12px;border-radius:13px;white-space:pre-wrap}.teacher{align-self:flex-start;background:white;border:1px solid var(--line)}.student{align-self:flex-end;background:var(--pink)}.pdf{width:100%;height:62vh;border:1px solid var(--line);border-radius:12px;margin-top:10px}.audioitem{padding:10px;border:1px solid var(--line);border-radius:11px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:7px 0}.notice{background:#fff8e7;border:1px solid #f0dfb8;border-radius:12px;padding:11px;font-size:13px;margin-top:12px}.good{background:var(--green);padding:10px;border-radius:10px}.quizopt{display:block;width:100%;text-align:right;background:white;border:1px solid var(--line);border-radius:10px;padding:10px;margin:7px 0;cursor:pointer}.quizopt:disabled{opacity:1}.foot{text-align:center;color:var(--muted);font-size:12px;padding:25px}@media(max-width:700px){.half,.third{grid-column:span 12}.wrap{padding:11px}.pdf{height:55vh}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><div class="logo">A0</div><div><h1>کلاس ایتالیایی من</h1><p>Facile Facile A0 · آموزش آرام به زبان فارسی</p></div></div><div class="topmsg">🌷 قدم‌به‌قدم یاد می‌گیریم؛ هرجا سؤال داشتی از معلم بپرس.</div></div></header>
+<main class="wrap">
+<nav class="tabs">
+<button class="active" data-tab="learn">درس‌ها</button><button data-tab="tutor">معلم خصوصی</button><button data-tab="book">کتاب PDF</button><button data-tab="audio">فایل‌های صوتی</button><button data-tab="practice">تمرین</button>
+</nav>
+<section id="learn" class="panel active"><div class="grid">
+<div class="card half"><div class="tag">درس انتخاب‌شده</div><h2 id="lessonTitle">واحد اول: Ciao!</h2><div id="lessonBody" class="lesson"></div><div class="row"><button class="btn" id="readLesson">🔊 خواندن مثال ایتالیایی</button><button class="btn secondary" id="askAbout">سؤال درباره این درس</button></div></div>
+<div class="card half"><div class="tag">پنج واحد کتاب</div><div id="units"></div><hr><h3>پیشرفت من</h3><div id="progress">۰ از ۵ واحد تکمیل شده</div><div style="background:#eee;border-radius:9px;height:9px;margin:8px 0"><div id="bar" style="height:9px;width:0;background:var(--p);border-radius:9px"></div></div><button class="btn secondary" id="markDone">✓ این درس را یاد گرفتم</button></div>
+</div></section>
+<section id="tutor" class="panel"><div class="grid">
+<div class="card half"><div class="tag">گفت‌وگو با معلم</div><h2>سؤالت را بنویس یا با میکروفون بگو</h2><div id="chat" class="chat" aria-live="polite"></div><div class="row"><textarea id="question" class="field" rows="2" placeholder="مثلاً فرق sono و ho چیست؟"></textarea><button class="btn" id="send">ارسال</button></div><div class="row"><button class="btn secondary" id="mic">🎙️ صحبت کن</button><select id="micLang" class="field" style="width:auto"><option value="fa-IR">فارسی</option><option value="it-IT">ایتالیایی</option></select><button class="btn secondary" id="speakAnswer">🔊 پخش پاسخ</button><button class="btn secondary" id="stopVoice">توقف صدا</button></div><div id="micStatus" class="muted">برای میکروفون اجازه دسترسی مرورگر را فعال کن.</div></div>
+<div class="card half"><h3>معلم چه کمکی می‌کند؟</h3><p>✅ توضیح فعل‌های essere و avere</p><p>✅ اصلاح جمله‌های ساده</p><p>✅ آموزش سلام، معرفی، خانواده و سن</p><p>✅ تمرین زمان حال و گذشتهٔ ساده</p><p>✅ خواندن مثال‌ها با صدای ایتالیایی یا فارسی</p><div class="notice">این معلم رایگان و قاعده‌محور است؛ به یک هوش مصنوعی آزاد متصل نیست. می‌تواند به پرسش‌های رایج سطح A0 پاسخ دهد. برای پرسش‌های کاملاً جدید و آزاد، می‌توانی از گفت‌وگوی ChatGPT استفاده کنی و پاسخ را اینجا تمرین کنی.</div></div>
+</div></section>
+<section id="book" class="panel"><div class="card"><div class="tag">کتاب اصلی</div><h2>نمایش PDF کتاب Facile Facile A0</h2><p class="muted">فایل PDF را از گوشی یا کامپیوتر انتخاب کن. فایل فقط در همین صفحه و روی دستگاه خودت باز می‌شود.</p><input id="pdfFile" type="file" accept="application/pdf,.pdf"><div id="pdfStatus" class="muted">هنوز فایلی انتخاب نشده است.</div><iframe id="pdfView" class="pdf" title="نمایش کتاب" src="about:blank"></iframe><p class="muted">فهرست واحدها: واحد ۱ صفحات ۵ تا ۱۶ · واحد ۲ صفحات ۱۷ تا ۲۸ · واحد ۳ صفحات ۲۹ تا ۴۳ · واحد ۴ صفحات ۴۴ تا ۵۲ · واحد ۵ صفحات ۵۳ تا ۶۲.</p></div></section>
+<section id="audio" class="panel"><div class="card"><div class="tag">صوت‌های کتاب</div><h2>فایل‌های MP3 را انتخاب کن</h2><p class="muted">ابتدا فایل ZIP صوت‌ها را در گوشی از حالت فشرده خارج کن؛ سپس همهٔ فایل‌های MP3 را انتخاب کن.</p><input id="audioFiles" type="file" accept="audio/*,.mp3" multiple><div id="audioStatus" class="muted"></div><div id="audioList"></div><div class="good">فایل‌های صوتی به این سایت فرستاده نمی‌شوند؛ فقط در مرورگر خودت پخش می‌شوند.</div></div></section>
+<section id="practice" class="panel"><div class="grid"><div class="card half"><div class="tag">آزمون کوتاه</div><h2 id="quizQuestion"></h2><div id="quizOptions"></div><p id="quizFeedback"></p><button class="btn" id="nextQuiz">سؤال بعدی</button></div><div class="card half"><div class="tag">تمرین نوشتن</div><h2>به ایتالیایی بنویس: من ایرانی هستم.</h2><input id="practiceAnswer" class="field" placeholder="جوابت را بنویس"><div class="row"><button class="btn" id="checkAnswer">بررسی جواب</button><button class="btn secondary" id="sayQuestion">شنیدن سؤال ایتالیایی</button></div><p id="practiceFeedback"></p></div></div></section>
+<div class="foot">ساخته‌شده برای تمرین شخصی ایتالیایی · نسخه رایگان</div>
+</main>
+<script>
+const lessons=[
+{title:"واحد اول: Ciao! — سلام و الفبا",body:"در این واحد با سلام و خداحافظی، الفبای ایتالیایی، اعداد ساده و صداهای حروف آشنا می‌شوی. مثال‌ها را آرام تکرار کن.",examples:["Ciao! = سلام (دوستانه)","Buongiorno! = صبح بخیر / روز بخیر","Buonasera! = عصر بخیر","Arrivederci! = خداحافظ","Mi chiamo … = اسم من … است"]},
+{title:"واحد دوم: Di dove sei? — اهل کجا هستی؟",body:"در این واحد یاد می‌گیری خودت را معرفی کنی، نام و ملیت را بگویی و سؤال ساده بپرسی. برای معرفی از فعل essere استفاده می‌کنیم.",examples:["Come ti chiami? = اسمت چیست؟","Mi chiamo … = اسم من … است.","Di dove sei? = اهل کجا هستی؟","Sono iraniana. = من ایرانی هستم (گوینده مؤنث).","Sono iraniano. = من ایرانی هستم (گوینده مذکر)."]},
+{title:"واحد سوم: Quanti anni hai? — چند سال داری؟",body:"در این واحد اعداد، سن و اعضای خانواده را تمرین می‌کنی. در ایتالیایی برای گفتن سن از فعل avere یعنی «داشتن» استفاده می‌شود.",examples:["Quanti anni hai? = چند سال داری؟","Ho vent’anni. = بیست سال دارم.","Ho due figli. = من دو فرزند دارم.","Mia figlia è simpatica. = دخترم خوش‌برخورد است.","Mio padre è gentile. = پدرم مهربان است."]},
+{title:"واحد چهارم: Studio e imparo — درس می‌خوانم و یاد می‌گیرم",body:"در این واحد با واژگان موضوعات روزمره، لباس و فعل‌های گروه -are آشنا می‌شوی. به پایان فعل‌ها در زمان حال دقت کن.",examples:["Io parlo italiano. = من ایتالیایی صحبت می‌کنم.","Tu studi. = تو درس می‌خوانی.","Lei lavora. = او کار می‌کند.","Noi abitiamo in Italia. = ما در ایتالیا زندگی می‌کنیم."]},
+{title:"واحد پنجم: Partire — رفتن و حرکت کردن",body:"در واحد آخر فعل‌های گروه -ere و -ire و پرسش‌های روزمره را تمرین می‌کنی. به صرف فعل با ضمیر توجه کن.",examples:["Prendo il treno. = قطار می‌گیرم.","Dove vai? = کجا می‌روی؟","Partiamo domani. = فردا حرکت می‌کنیم.","Capisco. = متوجه می‌شوم."]}
+];
+let active=0,done=JSON.parse(localStorage.getItem("ff_done")||"[]"),lastAnswer="",pdfUrl=null,audioObjects=[],currentAudio=null,quizIndex=0;
+const $=id=>document.getElementById(id);
+function speak(t,lang){if(!("speechSynthesis"in window)){alert("خواندن صوتی در این مرورگر پشتیبانی نمی‌شود.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=lang||"it-IT";u.rate=.82;let v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith((lang||"it-IT").slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}
+function showLesson(){let l=lessons[active];$("lessonTitle").textContent=l.title;$("lessonBody").innerHTML="<p>"+l.body+"</p>"+l.examples.map(x=>"<div class='example'>"+x.replace(/^([^=]+)=/,"<span class='it'>$1</span> =")+"</div>").join("");document.querySelectorAll(".unit").forEach((b,i)=>b.classList.toggle("active",i===active))}
+function renderUnits(){$("units").innerHTML=lessons.map((l,i)=>"<button class='unit' data-unit='"+i+"'>"+(i+1)+". "+l.title+"</button>").join("");document.querySelectorAll("[data-unit]").forEach(b=>b.onclick=()=>{active=Number(b.dataset.unit);showLesson()})}
+function progress(){let n=done.length;$("progress").textContent=n+" از ۵ واحد تکمیل شده";$("bar").style.width=(n/5*100)+"%"}
+function switchTab(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===id))}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function addMsg(t,who){let d=document.createElement("div");d.className="bubble "+who;d.textContent=t;$("chat").appendChild(d);$("chat").scrollTop=$("chat").scrollHeight;if(who==="teacher")lastAnswer=t}
+function tutorAnswer(q){let s=q.toLowerCase();
+if(/essere|sono|sei|siamo|siete|era|eravamo|erano|بودن/.test(s))return "فعل ESSERE یعنی «بودن».
+زمان حال:
+Io sono = من هستم
+Tu sei = تو هستی
+Lui/Lei è = او هست
+Noi siamo = ما هستیم
+Voi siete = شما هستید
+Loro sono = آن‌ها هستند
+مثال: Sono stanca. = من خسته هستم.";
+if(/avere|ho\b|hai|abbiamo|avete|hanno|داشتن|سن/.test(s))return "فعل AVERE یعنی «داشتن».
+Io ho = من دارم
+Tu hai = تو داری
+Lui/Lei ha = او دارد
+Noi abbiamo = ما داریم
+Voi avete = شما دارید
+Loro hanno = آن‌ها دارند
+برای سن هم از avere استفاده می‌کنیم: Ho vent’anni. = بیست سال دارم.";
+if(/stanca|stanco|خسته|io ho/.test(s))return "برای گفتن «من خسته هستم» می‌گوییم Sono stanca (گوینده مؤنث) یا Sono stanco (گوینده مذکر). چون برای توصیف حالت با صفت از essere استفاده می‌کنیم، نه avere.";
+if(/gentile|intelligente|مهربان|باهوش/.test(s))return "gentile و intelligente برای مذکر و مؤنث معمولاً یک شکل دارند:
+Mio padre è gentile. = پدرم مهربان است.
+Mia madre è gentile. = مادرم مهربان است.
+Mia figlia è intelligente. = دخترم باهوش است.
+در جمع معمولاً به gentili و intelligenti تبدیل می‌شوند.";
+if(/mangiare|mangio|mangiato|خوردن|سیب/.test(s))return "MANGIARE یعنی خوردن.
+Io mangio = من می‌خورم
+Tu mangi = تو می‌خوری
+Lui/Lei mangia = او می‌خورد
+Noi mangiamo = ما می‌خوریم
+Voi mangiate = شما می‌خورید
+Loro mangiano = آن‌ها می‌خورند
+گذشته: Ieri ho mangiato una mela. = دیروز یک سیب خوردم.";
+if(/ciao|سلام|buongiorno|خداحافظ/.test(s))return "Ciao = سلام دوستانه یا خداحافظی دوستانه
+Buongiorno = صبح بخیر / روز بخیر
+Buonasera = عصر بخیر
+Arrivederci = خداحافظ
+برای معرفی بگو: Mi chiamo … = اسم من … است.";
+if(/di dove|اهل کجا|iranian|ایرانی|ملیت/.test(s))return "Di dove sei? = اهل کجا هستی؟
+Sono iraniana. = من ایرانی هستم (گوینده مؤنث).
+Sono iraniano. = من ایرانی هستم (گوینده مذکر).
+Come ti chiami? = اسمت چیست؟";
+if(/quanti|anni|سن|چند سال/.test(s))return "Quanti anni hai? = چند سال داری؟
+Ho vent’anni. = بیست سال دارم.
+در ایتالیایی برای گفتن سن از avere استفاده می‌کنیم.";
+if(/famiglia|خانواده|figli|figlia|padre|madre/.test(s))return "madre = مادر، padre = پدر، figlio = پسر، figlia = دختر، fratello = برادر، sorella = خواهر، famiglia = خانواده.
+مثال: Ho due figli. = من دو فرزند دارم.";
+if(/گذشته|ero|era|eravamo|erano/.test(s))return "گذشتهٔ فعل ESSERE در زمان imperfetto:
+Io ero = من بودم
+Tu eri = تو بودی
+Lui/Lei era = او بود
+Noi eravamo = ما بودیم
+Voi eravate = شما بودید
+Loro erano = آن‌ها بودند.";
+if(/سلام|کمک|درس|کتاب/.test(s))return "با کمال میل کمک می‌کنم. نام موضوع یا جملهٔ ایتالیایی را بنویس؛ مثلاً «فرق essere و avere چیست؟» یا «چرا می‌گوییم Sono stanca؟»";
+return "سؤالت را خواندم. من معلم تمرینی رایگان سطح A0 هستم و درباره موضوع‌های اصلی کتاب جواب می‌دهم. لطفاً جمله یا موضوع را کمی دقیق‌تر بنویس؛ مثلاً فعل essere، avere، سن، خانواده، سلام و احوال‌پرسی یا mangiare.";
+}
+function sendQuestion(q){q=q.trim();if(!q)return;addMsg(q,"student");$("question").value="";let a=tutorAnswer(q);setTimeout(()=>{addMsg(a,"teacher");if($("autoSpeak")?.checked)speak(a,"fa-IR")},150)}
+$("send").onclick=()=>sendQuestion($("question").value);$("question").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendQuestion($("question").value)}});
+$("mic").onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("micStatus").textContent="تشخیص گفتار در این مرورگر در دسترس نیست؛ سؤال را تایپ کن یا Chrome را امتحان کن.";return}let r=new SR();r.lang=$("micLang").value;r.interimResults=false;r.onstart=()=>$("micStatus").textContent="در حال گوش دادن… صحبت کن.";r.onresult=e=>{let t=e.results[0][0].transcript;$("micStatus").textContent="گفتار به متن تبدیل شد.";$("question").value=t;sendQuestion(t)};r.onerror=e=>$("micStatus").textContent="میکروفون: "+e.error+"؛ می‌توانی سؤال را تایپ کنی.";r.start()};
+$("readLesson").onclick=()=>speak(lessons[active].examples.join(". "),"it-IT");$("askAbout").onclick=()=>{switchTab("tutor");$("question").value="لطفاً "+lessons[active].title+" را آرام و به فارسی توضیح بده."};$("speakAnswer").onclick=()=>{if(lastAnswer)speak(lastAnswer,"fa-IR")};$("stopVoice").onclick=()=>speechSynthesis?.cancel();
+$("markDone").onclick=()=>{if(!done.includes(active))done.push(active);localStorage.setItem("ff_done",JSON.stringify(done));progress()};
+$("pdfFile").onchange=e=>{let f=e.target.files[0];if(!f)return;if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=URL.createObjectURL(f);$("pdfView").src=pdfUrl+"#page=5&view=FitH";$("pdfStatus").textContent=f.name+" · روی همین دستگاه"};
+$("audioFiles").onchange=e=>{audioObjects.forEach(x=>URL.revokeObjectURL(x.url));audioObjects=[...e.target.files].filter(f=>f.type.startsWith("audio/")||f.name.toLowerCase().endsWith(".mp3")).map(f=>({name:f.name,url:URL.createObjectURL(f)}));$("audioStatus").textContent=audioObjects.length+" فایل انتخاب شد.";let list=$("audioList");list.innerHTML="";audioObjects.forEach(x=>{let row=document.createElement("div");row.className="audioitem";let name=document.createElement("span");name.textContent=x.name;let b=document.createElement("button");b.className="btn secondary";b.textContent="پخش";b.onclick=()=>{if(currentAudio){currentAudio.pause();currentAudio.currentTime=0}currentAudio=new Audio(x.url);currentAudio.play()};row.append(name,b);list.append(row)})};
+const quizzes=[{q:"برای گفتن «من خسته هستم» کدام درست است؟",o:["Io ho stanca.","Sono stanca.","Io è stanca."],a:1,why:"Sono stanca درست است؛ برای صفت از essere استفاده می‌کنیم."},{q:"«من دو فرزند دارم» کدام است؟",o:["Sono due figli.","Ho due figli.","È due figli."],a:1,why:"Avere یعنی داشتن: Ho due figli."},{q:"جای خالی را کامل کن: Tu ___ italiano.",o:["sono","sei","è"],a:1,why:"برای tu، فعل essere به شکل sei صرف می‌شود."},{q:"«اهل کجا هستی؟» کدام است؟",o:["Di dove sei?","Quanti anni hai?","Come ti chiami?"],a:0,why:"Di dove sei? یعنی اهل کجا هستی؟"}];
+function showQuiz(){let q=quizzes[quizIndex%quizzes.length];$("quizQuestion").textContent=q.q;$("quizFeedback").textContent="";$("quizOptions").innerHTML="";q.o.forEach((v,i)=>{let b=document.createElement("button");b.className="quizopt";b.textContent=v;b.onclick=()=>{document.querySelectorAll(".quizopt").forEach(x=>x.disabled=true);$("quizFeedback").textContent=(i===q.a?"آفرین! ":"این گزینه درست نیست. ")+q.why};$("quizOptions").append(b)})}
+$("nextQuiz").onclick=()=>{quizIndex++;showQuiz()};$("checkAnswer").onclick=()=>{let a=$("practiceAnswer").value.trim().toLowerCase();$("practiceFeedback").textContent=/sono iranian[ao]/.test(a)?"آفرین! Sono iraniana (گوینده مؤنث) یا Sono iraniano (گوینده مذکر) درست است.":"پاسخ درست: Sono iraniana. (گوینده مؤنث) یا Sono iraniano. (گوینده مذکر)"};$("sayQuestion").onclick=()=>speak("Di dove sei?","it-IT");
+renderUnits();showLesson();progress();showQuiz();addMsg("سلام! 🌷 من معلم تمرینی ایتالیایی تو هستم. می‌توانی درباره درس‌های سطح A0 سؤال کنی. مثلاً بپرس: فرق sono و ho چیست؟","teacher");
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
