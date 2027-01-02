@@ -28,7 +28,12 @@
 </div></section>
 <section id="book" class="panel"><div class="card"><div class="tag">کتاب اصلی</div><h2>نمایش PDF کتاب Facile Facile A0</h2><p class="muted">فایل PDF را از گوشی یا کامپیوتر انتخاب کن. فایل فقط در همین صفحه و روی دستگاه خودت باز می‌شود.</p><input id="pdfFile" type="file" accept="application/pdf,.pdf"><div id="pdfStatus" class="muted">هنوز فایلی انتخاب نشده است.</div><iframe id="pdfView" class="pdf" title="نمایش کتاب" src="about:blank"></iframe><p class="muted">فهرست واحدها: واحد ۱ صفحات ۵ تا ۱۶ · واحد ۲ صفحات ۱۷ تا ۲۸ · واحد ۳ صفحات ۲۹ تا ۴۳ · واحد ۴ صفحات ۴۴ تا ۵۲ · واحد ۵ صفحات ۵۳ تا ۶۲.</p></div></section>
 <section id="audio" class="panel"><div class="card"><div class="tag">صوت‌های کتاب</div><h2>فایل‌های MP3 را انتخاب کن</h2><p class="muted">ابتدا فایل ZIP صوت‌ها را در گوشی از حالت فشرده خارج کن؛ سپس همهٔ فایل‌های MP3 را انتخاب کن.</p><input id="audioFiles" type="file" accept="audio/*,.mp3" multiple><div id="audioStatus" class="muted"></div><div id="audioList"></div><div class="good">فایل‌های صوتی به این سایت فرستاده نمی‌شوند؛ فقط در مرورگر خودت پخش می‌شوند.</div></div></section>
-<section id="practice" class="panel"><div class="grid"><div class="card half"><div class="tag">آزمون کوتاه</div><h2 id="quizQuestion"></h2><div id="quizOptions"></div><p id="quizFeedback"></p><button class="btn" id="nextQuiz">سؤال بعدی</button></div><div class="card half"><div class="tag">تمرین نوشتن</div><h2>به ایتالیایی بنویس: من ایرانی هستم.</h2><input id="practiceAnswer" class="field" placeholder="جوابت را بنویس"><div class="row"><button class="btn" id="checkAnswer">بررسی جواب</button><button class="btn secondary" id="sayQuestion">شنیدن سؤال ایتالیایی</button></div><p id="practiceFeedback"></p></div></div></section>
+<section id="practice" class="panel"><div class="grid">
+<div class="card"><div class="tag">تمرین اختصاصی هر واحد</div><h2>واحد موردنظر را انتخاب کن</h2><p class="muted">هر واحد ۸ پرسش تازه دارد. پاسخ را انتخاب کن یا جمله را بنویس؛ توضیح فارسی را بلافاصله می‌بینی.</p><div class="row"><label for="practiceUnit">واحد:</label><select id="practiceUnit" class="field" style="max-width:360px"><option value="0">واحد ۱ · سلام، الفبا و اعداد</option><option value="1">واحد ۲ · معرفی و ملیت</option><option value="2">واحد ۳ · سن و خانواده</option><option value="3">واحد ۴ · زندگی روزمره، لباس و -are</option><option value="4">واحد ۵ · فعل‌های -ere و -ire</option></select><button class="btn" id="startUnitQuiz">شروع تمرین این واحد</button></div></div>
+<div class="card half"><div class="tag" id="quizUnitLabel">واحد ۱</div><h2 id="quizQuestion"></h2><div id="quizOptions"></div><p id="quizFeedback" aria-live="polite"></p><div class="row"><button class="btn" id="nextQuiz">سؤال بعدی</button><span id="quizCounter" class="muted"></span></div></div>
+<div class="card half"><div class="tag">تمرین نوشتن</div><h2 id="writingPrompt">به ایتالیایی بنویس: سلام، اسم من آنا است.</h2><input id="practiceAnswer" class="field" placeholder="جوابت را بنویس"><div class="row"><button class="btn" id="checkAnswer">بررسی جواب</button><button class="btn secondary" id="sayQuestion">🔊 شنیدن جمله</button></div><p id="practiceFeedback" aria-live="polite"></p><div class="notice">جواب‌ها ممکن است چند شکل درست داشته باشند. اگر جواب متفاوتی نوشتی، معلم خصوصی می‌تواند آن را هم بررسی کند.</div></div>
+<div class="card"><div class="tag">شنیداری هماهنگ با کتاب</div><h2>صوت مرتبط با درس</h2><p class="muted">فایل ZIP صوت‌ها را از حالت فشرده خارج کن و در بخش «فایل‌های صوتی» انتخاب کن. سپس فایل پیشنهادی درس را اینجا پیدا کن.</p><div id="unitAudioHint" class="good"></div><button class="btn secondary" id="openAudioTab">رفتن به فایل‌های صوتی</button></div>
+</div></section>
 <div class="foot">ساخته‌شده برای تمرین شخصی ایتالیایی · نسخه رایگان</div>
 </main>
 <script>
@@ -116,9 +121,70 @@ $("readLesson").onclick=()=>speak(lessons[active].examples.join(". "),"it-IT");$
 $("markDone").onclick=()=>{if(!done.includes(active))done.push(active);localStorage.setItem("ff_done",JSON.stringify(done));progress()};
 $("pdfFile").onchange=e=>{let f=e.target.files[0];if(!f)return;if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=URL.createObjectURL(f);$("pdfView").src=pdfUrl+"#page=5&view=FitH";$("pdfStatus").textContent=f.name+" · روی همین دستگاه"};
 $("audioFiles").onchange=e=>{audioObjects.forEach(x=>URL.revokeObjectURL(x.url));audioObjects=[...e.target.files].filter(f=>f.type.startsWith("audio/")||f.name.toLowerCase().endsWith(".mp3")).map(f=>({name:f.name,url:URL.createObjectURL(f)}));$("audioStatus").textContent=audioObjects.length+" فایل انتخاب شد.";let list=$("audioList");list.innerHTML="";audioObjects.forEach(x=>{let row=document.createElement("div");row.className="audioitem";let name=document.createElement("span");name.textContent=x.name;let b=document.createElement("button");b.className="btn secondary";b.textContent="پخش";b.onclick=()=>{if(currentAudio){currentAudio.pause();currentAudio.currentTime=0}currentAudio=new Audio(x.url);currentAudio.play()};row.append(name,b);list.append(row)})};
-const quizzes=[{q:"برای گفتن «من خسته هستم» کدام درست است؟",o:["Io ho stanca.","Sono stanca.","Io è stanca."],a:1,why:"Sono stanca درست است؛ برای صفت از essere استفاده می‌کنیم."},{q:"«من دو فرزند دارم» کدام است؟",o:["Sono due figli.","Ho due figli.","È due figli."],a:1,why:"Avere یعنی داشتن: Ho due figli."},{q:"جای خالی را کامل کن: Tu ___ italiano.",o:["sono","sei","è"],a:1,why:"برای tu، فعل essere به شکل sei صرف می‌شود."},{q:"«اهل کجا هستی؟» کدام است؟",o:["Di dove sei?","Quanti anni hai?","Come ti chiami?"],a:0,why:"Di dove sei? یعنی اهل کجا هستی؟"}];
-function showQuiz(){let q=quizzes[quizIndex%quizzes.length];$("quizQuestion").textContent=q.q;$("quizFeedback").textContent="";$("quizOptions").innerHTML="";q.o.forEach((v,i)=>{let b=document.createElement("button");b.className="quizopt";b.textContent=v;b.onclick=()=>{document.querySelectorAll(".quizopt").forEach(x=>x.disabled=true);$("quizFeedback").textContent=(i===q.a?"آفرین! ":"این گزینه درست نیست. ")+q.why};$("quizOptions").append(b)})}
-$("nextQuiz").onclick=()=>{quizIndex++;showQuiz()};$("checkAnswer").onclick=()=>{let a=$("practiceAnswer").value.trim().toLowerCase();$("practiceFeedback").textContent=/sono iranian[ao]/.test(a)?"آفرین! Sono iraniana (گوینده مؤنث) یا Sono iraniano (گوینده مذکر) درست است.":"پاسخ درست: Sono iraniana. (گوینده مؤنث) یا Sono iraniano. (گوینده مذکر)"};$("sayQuestion").onclick=()=>speak("Di dove sei?","it-IT");
+const exerciseSets=[
+{label:"واحد ۱ · سلام، الفبا و اعداد",audio:"1-Ciao.mp3، 2-Alfabeto italiano.mp3، 3-Lettere internazionali.mp3، 5-Buongiorno.mp3، 7-Numeri.mp3، 8 و 11 صداهای C",items:[
+["«سلام» دوستانه در ایتالیایی کدام است؟",["Ciao","Arrivederci","Buonasera"],0,"Ciao یعنی سلام دوستانه و گاهی خداحافظی دوستانه."],
+["«صبح بخیر» کدام است؟",["Buonasera","Buongiorno","A presto"],1,"Buongiorno یعنی صبح بخیر یا روز بخیر."],
+["برای خداحافظی رسمی‌تر کدام را می‌گوییم؟",["Grazie","Per favore","Arrivederci"],2,"Arrivederci یعنی خداحافظ."],
+["در ایتالیایی حرف C پیش از E معمولاً چه صدایی دارد؟",["چ","ک","گ"],0,"C پیش از e یا i معمولاً صدای چ می‌دهد؛ مثل cena."],
+["برای صدای سخت ک در کلمه chiesa، ترکیب کدام است؟",["ci","ce","ch"],2,"ترکیب CH پیش از e و i صدای ک را حفظ می‌کند."],
+["عدد 5 در ایتالیایی چیست؟",["tre","cinque","sette"],1,"Cinque یعنی پنج."],
+["کدام عبارت یعنی «اسم من ... است»؟",["Mi chiamo…","Ho… anni","Sono di…"],0,"Mi chiamo… برای گفتن نام استفاده می‌شود."],
+["عدد 10 کدام است؟",["otto","nove","dieci"],2,"Dieci یعنی ده."]],
+{label:"واحد ۲ · معرفی و ملیت",audio:"6-Io sono.mp3 و 9-Esercizio 13.mp3",items:[
+["«اسمت چیست؟» کدام است؟",["Dove abiti?","Come ti chiami?","Quanti anni hai?"],1,"Come ti chiami? یعنی اسمت چیست؟"],
+["برای گفتن «من اهل ایران هستم» کدام درست است؟",["Sono dell’Iran.","Ho Iran.","È iraniana."],0,"Sono dell’Iran یعنی من اهل ایران هستم."],
+["برای گویندهٔ مؤنث «من ایرانی هستم» کدام درست است؟",["Sono iraniano.","Sono iraniana.","Ho iraniana."],1,"Iraniana برای گوینده مؤنث و iraniano برای گوینده مذکر است."],
+["جای خالی: Io ___ italiana.",["sei","è","sono"],2,"با ضمیر Io از sono استفاده می‌کنیم."],
+["«اهل کجا هستی؟» کدام است؟",["Di dove sei?","Come stai?","Come ti chiami?"],0,"Di dove sei? یعنی اهل کجا هستی؟"],
+["Tu با فعل essere چه شکلی می‌گیرد؟",["sono","sei","siamo"],1,"صرف essere برای tu برابر sei است."],
+["«من در ایتالیا زندگی می‌کنم» کدام است؟",["Abito in Italia.","Sono Italia.","Ho in Italia."],0,"Abito یعنی زندگی می‌کنم؛ abito in Italia یعنی در ایتالیا زندگی می‌کنم."],
+["برای پرسیدن حال کسی کدام عبارت مناسب است؟",["Quanti anni hai?","Come stai?","Di dove sei?"],1,"Come stai? یعنی حالت چطور است؟"]],
+{label:"واحد ۳ · سن، اعداد و خانواده",audio:"7-Numeri.mp3، 10-Esercizio 14.mp3، 12-Esercizio 17.mp3، 13-Esercizio 18.mp3، 14-Esercizio 19.mp3",items:[
+["برای گفتن سن از کدام فعل استفاده می‌کنیم؟",["essere","avere","andare"],1,"در ایتالیایی سن را با avere می‌گوییم: Ho vent’anni."],
+["«من دو فرزند دارم» کدام است؟",["Sono due figli.","Ho due figli.","È due figli."],1,"Ho از فعل avere می‌آید و یعنی دارم."],
+["«مادر» در ایتالیایی چیست؟",["padre","madre","figlio"],1,"Madre یعنی مادر."],
+["«خواهر» کدام است؟",["sorella","fratello","figlia"],0,"Sorella یعنی خواهر."],
+["جای خالی: Lei ___ vent’anni.",["ha","è","sono"],0,"برای Lei، فعل avere به شکل ha صرف می‌شود."],
+["«پدرم مهربان است» کدام است؟",["Mio padre è gentile.","Mia padre ha gentile.","Mio padre sono gentile."],0,"Mio padre è gentile یعنی پدرم مهربان است."],
+["عدد 20 کدام است؟",["dodici","venti","trenta"],1,"Venti یعنی بیست."],
+["«دختر من» کدام است؟",["mio figlio","mia figlia","mia madre"],1,"Mia figlia یعنی دختر من. Mia با اسم مؤنث می‌آید."]],
+{label:"واحد ۴ · زندگی روزمره، لباس و فعل‌های -are",audio:"15-Esercizio 22.mp3 و 16-Codice fiscale.mp3",items:[
+["صرف درست parlare برای io چیست؟",["parli","parlo","parla"],1,"Io parlo یعنی من صحبت می‌کنم."],
+["صرف درست abitare برای noi چیست؟",["abitiamo","abitano","abita"],0,"Noi abitiamo یعنی ما زندگی می‌کنیم."],
+["«لباس» در ایتالیایی چیست؟",["vestiti","famiglia","numeri"],0,"Vestiti یعنی لباس‌ها."],
+["کدام به معنی «من کار می‌کنم» است؟",["Io lavora","Io lavoro","Io lavori"],1,"برای io، lavorare به lavoro تبدیل می‌شود."],
+["جای خالی: Tu ___ italiano.",["parlo","parli","parlano"],1,"برای tu در فعل‌های -are پایان معمولاً -i است: parli."],
+["کدام واژه به معنی «امروز» است؟",["ieri","domani","oggi"],2,"Oggi یعنی امروز."],
+["برای «او مطالعه می‌کند» کدام درست است؟",["Lei studia.","Lei studio.","Lei studiamo."],0,"Lei studia یعنی او درس می‌خواند."],
+["کدام جمله یعنی «ما در ایتالیا زندگی می‌کنیم»؟",["Noi abitiamo in Italia.","Noi abita Italia.","Noi abitano in Italia."],0,"برای noi، abito به abitiamo تبدیل می‌شود."]],
+{label:"واحد ۵ · فعل‌های -ere و -ire و پرسش‌های روزمره",audio:"4-Esercizio 4.mp3 و 10-Esercizio 14.mp3",items:[
+["فعل prendere یعنی چه؟",["خوردن","گرفتن","خوابیدن"],1,"Prendere یعنی گرفتن؛ مثلاً prendere il treno."],
+["صرف capire برای io چیست؟",["capisco","capite","capisce"],0,"Io capisco یعنی من متوجه می‌شوم."],
+["«کجا می‌روی؟» کدام است؟",["Dove vai?","Dove sei?","Come stai?"],0,"Dove vai? یعنی کجا می‌روی؟"],
+["فعل partire یعنی چه؟",["رسیدن","حرکت کردن / راه افتادن","نوشتن"],1,"Partire یعنی حرکت کردن یا راه افتادن."],
+["جای خالی: Noi ___ domani.",["parto","partiamo","partono"],1,"برای noi می‌گوییم partiamo."],
+["صرف درست leggere برای lui/lei چیست؟",["leggo","leggi","legge"],2,"Lei legge یعنی او می‌خواند."],
+["کدام یعنی «من می‌نویسم»؟",["Scrivo","Scrivi","Scrive"],0,"Io scrivo یعنی من می‌نویسم."],
+["«چه زمانی؟» در ایتالیایی کدام است؟",["Dove?","Quando?","Perché?"],1,"Quando یعنی چه زمانی؛ dove یعنی کجا و perché یعنی چرا."]]}
+];
+let activeSet=0,questionIndex=0,unitScore=0,answered=false;
+const writingTasks=[
+["به ایتالیایی بنویس: سلام، اسم من آنا است.","ciao mi chiamo anna",["ciao, mi chiamo anna.","mi chiamo anna."]],
+["به ایتالیایی بنویس: من ایرانی هستم (گوینده مؤنث).","sono iraniana",["sono iraniana.","io sono iraniana."]],
+["به ایتالیایی بنویس: من ۲۰ سال دارم.","ho vent'anni",["ho vent’anni.","ho 20 anni."]],
+["به ایتالیایی بنویس: من صحبت می‌کنم.","io parlo",["io parlo.","parlo."]],
+["به ایتالیایی بنویس: من متوجه می‌شوم.","capisco",["capisco.","io capisco."]]
+];
+function showQuiz(){const set=exerciseSets[activeSet],item=set.items[questionIndex];$("quizUnitLabel").textContent=set.label;$("quizQuestion").textContent=item[0];$("quizFeedback").textContent="";$("quizOptions").innerHTML="";$("quizCounter").textContent="پرسش "+(questionIndex+1)+" از "+set.items.length+" · امتیاز این دور: "+unitScore;answered=false;item[1].forEach((choice,i)=>{const b=document.createElement("button");b.className="quizopt";b.textContent=choice;b.onclick=()=>{if(answered)return;answered=true;document.querySelectorAll(".quizopt").forEach(x=>x.disabled=true);if(i===item[2]){unitScore++;b.style.borderColor="#26834a";b.style.background="#eaf7ed";$("quizFeedback").textContent="آفرین! پاسخ درست است. "+item[3]}else{b.style.borderColor="#b43c70";$("quizFeedback").textContent="این پاسخ درست نیست. پاسخ درست: "+item[1][item[2]]+". "+item[3]}$("quizCounter").textContent="پرسش "+(questionIndex+1)+" از "+set.items.length+" · امتیاز این دور: "+unitScore};$("quizOptions").append(b)})}
+function beginUnit(){activeSet=Number($("practiceUnit").value)||0;questionIndex=0;unitScore=0;showQuiz();const t=writingTasks[activeSet];$("writingPrompt").textContent=t[0];$("practiceAnswer").value="";$("practiceFeedback").textContent="";$("unitAudioHint").textContent="فایل‌های پیشنهادی: "+exerciseSets[activeSet].audio}
+$("startUnitQuiz").onclick=beginUnit;
+$("nextQuiz").onclick=()=>{if(questionIndex<exerciseSets[activeSet].items.length-1){questionIndex++;showQuiz()}else{$("quizFeedback").textContent="این دور تمام شد! امتیاز تو: "+unitScore+" از "+exerciseSets[activeSet].items.length+". برای مرور دوباره روی «شروع تمرین این واحد» بزن.";$("nextQuiz").textContent="شروع دوباره";$("nextQuiz").onclick=()=>{ $("nextQuiz").textContent="سؤال بعدی";beginUnit()};}};
+$("checkAnswer").onclick=()=>{const t=writingTasks[activeSet],a=$("practiceAnswer").value.trim().toLowerCase().replace(/[.!؟,]/g,"").replace(/\s+/g," ");const ok=t[2].some(x=>x.toLowerCase().replace(/[.!؟,]/g,"").replace(/\s+/g," ")===a)||a===t[1];$("practiceFeedback").textContent=ok?"آفرین! جمله‌ات درست است.":"یک نمونه پاسخ درست: "+t[2][0]+" اگر شکل دیگری نوشته‌ای، می‌توانی از معلم خصوصی بخواهی آن را بررسی کند."};
+$("sayQuestion").onclick=()=>{const t=writingTasks[activeSet];speak(t[2][0],"it-IT")};
+$("openAudioTab").onclick=()=>switchTab("audio");
+$("practiceUnit").onchange=beginUnit;
+beginUnit();
 renderUnits();showLesson();progress();showQuiz();addMsg("سلام! 🌷 من معلم تمرینی ایتالیایی تو هستم. می‌توانی درباره درس‌های سطح A0 سؤال کنی. مثلاً بپرس: فرق sono و ho چیست؟","teacher");
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
